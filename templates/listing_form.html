@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ "Edit listing" if listing.id else "Add listing" }}</h1>
+  <form class="card" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="title" placeholder="Title" maxlength="150" value="{{ listing.title or '' }}" required>
+    <textarea name="description" placeholder="Description">{{ listing.description or '' }}</textarea>
+    <input name="location" placeholder="Location" maxlength="100" value="{{ listing.location or '' }}" required>
+    <select name="category">
+      {% for c in categories %}
+        <option value="{{ c }}" {% if c == listing.category %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <input type="number" name="price" placeholder="Price per night" min="1" max="999999" step="0.01" value="{{ listing.price or '' }}" required>
+    <input name="image" placeholder="Image URL (optional)" value="{{ listing.image or '' }}">
+    <button>Save</button>
+  </form>
+{% endblock %}

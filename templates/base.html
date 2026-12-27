@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayFinder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt="StayFinder" height="40"></a>
+    <div>
+      {% if session.user_id %}
+        {% if session.role == "host" %}<a href="{{ url_for('dashboard') }}">My listings</a>{% endif %}
+        <a href="{{ url_for('my_bookings') }}">Bookings</a>
+        {% if session.is_admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+        <span>{{ session.name }} ({{ session.role }})</span>
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button>Log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a href="{{ url_for('signup') }}">Sign up</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main class="{% block width %}{% endblock %}">
+    {% for message in get_flashed_messages() %}
+      <p class="message">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

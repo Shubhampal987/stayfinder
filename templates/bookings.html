@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Bookings</h1>
+  {% for b in bookings %}
+    <div class="card item">
+      <b>{{ b.title }}</b>
+      <span>{{ b.check_in }} to {{ b.check_out }} · {{ b.guests }} guest(s) · ₹{{ b.total_price }}</span>
+      <span>{{ b.status }}{% if session.role == "host" %} · {{ b.guest_name }}{% endif %}</span>
+      {% if b.rating %}<span>Rating: {{ b.rating }} ★</span>{% endif %}
+      {% if session.role == "guest" and b.status == "confirmed" and b.check_out <= today and not b.rating %}
+        <form class="card" method="post" action="{{ url_for('add_review', booking_id=b.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <select name="rating">
+            {% for n in [5, 4, 3, 2, 1] %}<option value="{{ n }}">{{ n }} ★</option>{% endfor %}
+          </select>
+          <textarea name="comment" placeholder="Your review" maxlength="1000"></textarea>
+          <button>Submit review</button>
+        </form>
+      {% endif %}
+      {% if session.role == "guest" and b.status == "confirmed" and b.check_in > today %}
+        <form method="post" action="{{ url_for('cancel_booking', booking_id=b.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button>Cancel</button>
+        </form>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>No bookings yet.</p>
+  {% endfor %}
+{% endblock %}

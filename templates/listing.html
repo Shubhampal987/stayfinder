@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ listing.title }}</h1>
+  {% if listing.image %}<img class="photo" src="{{ listing.image }}" alt="{{ listing.title }}">{% endif %}
+  <p>{{ listing.location }} · {{ listing.category }} · <b>₹{{ listing.price }}</b> per night</p>
+  <p>{{ listing.description }}</p>
+  <h2>Reviews {% if average %}· {{ average }} ★ ({{ reviews|length }}){% endif %}</h2>
+  {% for r in reviews %}
+    <div class="item"><b>{{ r.name }}</b> · {{ r.rating }} ★<br>{{ r.comment }}</div>
+  {% else %}
+    <p>No reviews yet.</p>
+  {% endfor %}
+  {% if session.role == "guest" %}
+    <form class="card" method="post" action="{{ url_for('book', listing_id=listing.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Check-in</label><input type="date" name="check_in" min="{{ today }}" required>
+      <label>Check-out</label><input type="date" name="check_out" min="{{ today }}" required>
+      <label>Guests</label><input type="number" name="guests" min="1" max="10" value="1" required>
+      <button>Book now</button>
+    </form>
+  {% elif not session.user_id %}
+    <p><a href="{{ url_for('login') }}">Log in as a guest</a> to book.</p>
+  {% endif %}
+{% endblock %}

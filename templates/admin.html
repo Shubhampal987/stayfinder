@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Host approval</h1>
+  {% for h in hosts %}
+    <div class="card item">
+      <b>{{ h.name }}</b>
+      <span>{{ h.email }} · {{ "Approved" if h.is_approved else "Pending" }}</span>
+      <form method="post" action="{{ url_for('set_approval', user_id=h.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="approved" value="{{ 0 if h.is_approved else 1 }}">
+        <button>{{ "Remove approval" if h.is_approved else "Approve" }}</button>
+      </form>
+    </div>
+  {% else %}
+    <p>No hosts yet.</p>
+  {% endfor %}
+{% endblock %}

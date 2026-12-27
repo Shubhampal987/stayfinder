@@ -1,0 +1,34 @@
+body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #fafafa; }
+nav, nav div { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+nav { justify-content: space-between; padding: 12px 20px; background: #fff; border-bottom: 1px solid #ddd; }
+nav a { color: #222; text-decoration: none; }
+nav form { margin: 0; }
+main { max-width: 420px; margin: 30px auto; padding: 0 16px; }
+.card { display: flex; flex-direction: column; gap: 12px; }
+input, select { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+button { padding: 10px 14px; border: 0; border-radius: 6px; background: #0f766e; color: #fff; cursor: pointer; }
+.message { padding: 10px; background: #fff3cd; border-radius: 6px; }
+textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+.item { background: #fff; padding: 14px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 8px; }
+main.wide { max-width: 1000px; }
+.search { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.listing { background: #fff; border: 1px solid #ddd; border-radius: 10px; overflow: hidden; }
+.listing img { width: 100%; height: 150px; object-fit: cover; display: block; }
+.listing div { padding: 12px; line-height: 1.6; }
+.photo { width: 100%; border-radius: 10px; }
+
+* { box-sizing: border-box; }
+nav { position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+h1 { font-size: clamp(24px, 5vw, 36px); }
+input, select, textarea, button { max-width: 100%; }
+button:hover { background: #115e59; }
+.listing { transition: transform .2s, box-shadow .2s; }
+.listing:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.listing img { height: 180px; }
+.listing a { color: #222; text-decoration: none; }
+@media (max-width: 600px) {
+  nav { position: static; padding: 10px; }
+  .search > * { width: 100%; }
+  .grid { grid-template-columns: 1fr; }
+}
