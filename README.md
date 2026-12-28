@@ -19,7 +19,8 @@ StayFinder is an Airbnb-style booking website where guests can explore and book 
 - **Frontend:** HTML, CSS
 - **Deployment:** Render
 
-## Project Structure
+##  Project Structure
+```
 stayfinder/
 ├── static/
 │   ├── css/
@@ -42,17 +43,24 @@ stayfinder/
 ├── README.md
 ├── requirements.txt
 └── schema.sql
+```
 
 ## Installation
 1. Clone the repository
+   ```bash
    git clone https://github.com/Shubhampal987/stayfinder.git
    cd stayfinder
-3. Install dependencies
+   ```
+2. Install dependencies
+   ```bash
    pip install -r requirements.txt
-4. Create a MySQL database named `stayfinder` and add the `users`, `listings`, `bookings` and `reviews` tables.
-5. Create a `.env` file
+   ```
+3. Create a MySQL database named `stayfinder` and add the `users`, `listings`, `bookings` and `reviews` tables.
+4. Create a `.env` file
+   ```
    DB_PASSWORD=your_mysql_password
-   5. Run the app
+   ```
+5. Run the app
    ```bash
    python app.py
    ```
